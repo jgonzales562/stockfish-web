@@ -16,11 +16,11 @@ For the Stockfish team,
 Joost VandeVondele
 
 {{< rawhtml >}}
-<i class="fa-regular fa-file"></i>
+<i class="fa-solid fa-file"></i>
 {{< /rawhtml >}} [Settlement - German (PDF)](/files/settlement_german.pdf)
 
 {{< rawhtml >}}
-<i class="fa-regular fa-file"></i>
+<i class="fa-solid fa-file"></i>
 {{< /rawhtml >}} [Settlement - English (PDF)](/files/settlement_english.pdf)
 
 [1]: /blog/2021/our-lawsuit-against-chessbase/
