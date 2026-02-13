@@ -3,5 +3,4 @@
   command = "hugo"
 
 [build.environment]
-  HUGO_VERSION = "0.74.3"
-  HUGO_BASEURL = "/"
+  HUGO_VERSION = "0.118.2"

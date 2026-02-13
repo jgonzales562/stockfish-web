@@ -1,16 +1,32 @@
 {{ define "body_classes" }}page-default-list{{ end }}
 
 {{ define "main" }}
+{{ $paginator := .Paginate (.Pages.ByDate.Reverse) }}
 <div class="container pb-6 pt-6 pt-md-10 pb-md-10">
   <div class="row justify-content-start">
     <div class="col-12">
       <h1 class="title">{{.Title}}</h1>
       <div class="content">{{.Content}}</div>
       <div class="row">
-        {{ range .Pages.ByWeight }}
+        {{ range $paginator.Pages }}
         <div class="col-12 col-md-12 mb-6">{{ .Render "summary" }}</div>
         {{ end }}
       </div>
+      {{ if gt $paginator.TotalPages 1 }}
+      <div class="d-flex align-items-center justify-content-between mt-4">
+        <div>
+          {{ with $paginator.Prev }}
+          <a href="{{ .URL }}" class="button button-secondary">Newer posts</a>
+          {{ end }}
+        </div>
+        <div class="text-muted">Page {{ $paginator.PageNumber }} of {{ $paginator.TotalPages }}</div>
+        <div>
+          {{ with $paginator.Next }}
+          <a href="{{ .URL }}" class="button button-secondary">Older posts</a>
+          {{ end }}
+        </div>
+      </div>
+      {{ end }}
     </div>
   </div>
 </div>

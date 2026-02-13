@@ -1,18 +1,24 @@
-<div id="main-menu-mobile" class="main-menu-mobile">
+<nav id="main-menu-mobile" class="main-menu-mobile" aria-label="Mobile navigation" aria-hidden="true">
   <ul>
     {{ $currentPage := . }}
+    {{ $currentPath := strings.TrimSuffix "/" $currentPage.RelPermalink }}
     {{ range .Site.Menus.main }}
-    <li class="menu-item-{{ .Name | lower }}{{ if $currentPage.IsMenuCurrent "main" . }} active{{ end }}">
-      <a href="{{ .URL }}" 
-        {{ if or (strings.HasPrefix .URL "http") (strings.HasPrefix .URL "https") }}
-          target="_blank"
-        {{ end }}>
+    {{ $isExternal := or (strings.HasPrefix .URL "http://") (strings.HasPrefix .URL "https://") }}
+    {{ $isCurrent := false }}
+    {{ if not $isExternal }}
+      {{ $menuPath := strings.TrimSuffix "/" .URL }}
+      {{ if or (eq $currentPath $menuPath) (and (ne $menuPath "") (strings.HasPrefix $currentPath (printf "%s/" $menuPath))) }}
+        {{ $isCurrent = true }}
+      {{ end }}
+    {{ end }}
+    <li class="menu-item-{{ .Name | urlize }}{{ if $isCurrent }} active{{ end }}">
+      <a href="{{ .URL }}"{{ if $isExternal }} target="_blank" rel="noopener noreferrer"{{ end }}{{ if $isCurrent }} aria-current="page"{{ end }}>
         <span>{{ .Name }}</span>
-        {{ if or (strings.HasPrefix .URL "http") (strings.HasPrefix .URL "https") }}
+        {{ if $isExternal }}
           {{ partial "arrow-up-right.html" . }}
         {{ end }}
       </a>
     </li>
     {{end}}
   </ul>
-</div>
+</nav>

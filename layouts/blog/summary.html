@@ -1,8 +1,8 @@
 <div class="summary" style="word-break: break-word;">
     <div class="post-date mb-1"><b>{{ .PublishDate.Format "2006-01-02" }}</b></div>
-    <h1>
-      <a href="{{ .Permalink }}">{{ .Title }}</a>
-    </h1>
-    {{ .Content | truncate 280 "…" }}
-    <a href="{{ .Permalink }}" class="button">Read more</a>
+    <h2>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    </h2>
+    <p>{{ .Plain | truncate 280 "…" }}</p>
+    <a href="{{ .RelPermalink }}" class="button">Read more</a>
 </div>

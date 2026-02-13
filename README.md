@@ -13,6 +13,8 @@ hugo version
 
 This will output the currently installed version of Hugo. Make sure you see `/extended` after the version number, for example `Hugo Static Site Generator v0.51/extended darwin/amd64 BuildDate: unknown` You do not need to use version v0.51 specifically, it just needs to have the `/extended` part.
 
+Deploy config currently pins Hugo `0.118.2` in `netlify.toml`; aligning your local version with that release helps avoid build differences.
+
 ## Development
 
 Build the static site

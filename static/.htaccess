@@ -8,12 +8,12 @@ Options Indexes FollowSymLinks Includes
 
 RewriteEngine on
 RewriteCond %{http_host} ^stockfishchess.com [NC]
-RewriteRule ^(.*)$ http://stockfishchess.org/$1 [R=301,NC,L]
+RewriteRule ^(.*)$ https://stockfishchess.org/$1 [R=301,NC,L]
 RewriteCond %{http_host} ^www.stockfishchess.com [NC]
-RewriteRule ^(.*)$ http://stockfishchess.org/$1 [R=301,NC,L]
+RewriteRule ^(.*)$ https://stockfishchess.org/$1 [R=301,NC,L]
 RewriteCond %{http_host} ^stockfish.io [NC]
-RewriteRule ^(.*)$ http://stockfishchess.org/$1 [R=301,NC,L]
+RewriteRule ^(.*)$ https://stockfishchess.org/$1 [R=301,NC,L]
 RewriteCond %{http_host} ^www.stockfish.io [NC]
-RewriteRule ^(.*)$ http://stockfishchess.org/$1 [R=301,NC,L]
+RewriteRule ^(.*)$ https://stockfishchess.org/$1 [R=301,NC,L]
 RewriteCond %{http_host} ^www.stockfishchess.org [NC]
-RewriteRule ^(.*)$ http://stockfishchess.org/$1 [R=301,NC,L]
+RewriteRule ^(.*)$ https://stockfishchess.org/$1 [R=301,NC,L]

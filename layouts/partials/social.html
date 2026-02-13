@@ -1,7 +1,12 @@
 {{ if .Site.Data.social }}
 <div class="social">
     {{ range .Site.Data.social }}
-        <a href="{{ .link }}" target="blank"><img src="{{ .image | relURL }}" title="{{ .name }}" alt="{{ .name }}" /></a>
+        {{ $isExternal := or (strings.HasPrefix .link "http://") (strings.HasPrefix .link "https://") }}
+        {{ $href := .link }}
+        {{ if not $isExternal }}
+          {{ $href = .link | relURL }}
+        {{ end }}
+        <a href="{{ $href }}" aria-label="{{ .name }}"{{ if $isExternal }} target="_blank" rel="noopener noreferrer"{{ end }}><img src="{{ .image | relURL }}" title="{{ .name }}" alt="{{ .name }}" width="20" height="20" loading="lazy" decoding="async" /></a>
     {{ end }}
 </div>
 {{ end }}

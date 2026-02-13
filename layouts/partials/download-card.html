@@ -9,7 +9,7 @@
 <div id="{{ $id }}-card" class="col-md-6 mb-2 px-1">
     <div class="card h-100 overflow-hidden rounded-lg border-dark">
         <div class="card-header d-flex align-items-center">
-            <i class="{{ $icon }} mr-1"></i>
+            {{ partial "os-icon.html" (dict "icon" $icon "class" "os-icon mr-1") }}
             <h2 class="fs-5 my-0 flex-grow-1 flex-md-grow-0">{{ $title }}{{ with $subtitle }} <small class="text-muted">{{ . }}</small>{{ end }}</h2>
         </div>
         {{ if $osData }}
@@ -36,7 +36,7 @@
                         </div>
                     {{ end }}
                 </div>
-                <button class="show-more btn btn-link w-100 py-1 text-center">Show more options</button>
+                <button type="button" class="show-more btn btn-link w-100 py-1 text-center">Show more options</button>
             {{ end }}
         </div>
         {{ end }}

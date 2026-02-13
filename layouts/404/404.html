@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
   <meta charset="utf-8">
@@ -8,7 +8,13 @@
   <meta name="description" content="">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <link href='/css/style.min.css' rel='stylesheet' />
+  {{ if .Site.IsServer }}
+  {{ $style := resources.Get "scss/style.scss" | resources.ExecuteAsTemplate "style.scss" . | toCSS (dict "targetPath" "css/style.css" "enableSourceMap" true) }}
+  <link rel="stylesheet" href="{{ $style.RelPermalink }}">
+  {{ else }}
+  {{ $style := resources.Get "scss/style.scss" | resources.ExecuteAsTemplate "style.scss" . | toCSS (dict "targetPath" "css/style.css" "enableSourceMap" false) }}
+  <link rel="stylesheet" href="{{ ($style | minify | fingerprint).RelPermalink }}">
+  {{ end }}
 
 </head>
 
@@ -21,10 +27,10 @@
           <h1 class="display-1 text-primary mb-4">Page not found</h1>
         </div>
         <div class="col-9 text-center mb-2">
-          <a href="/" class="btn btn-primary">Home</a>
+          <a href="{{ "/" | relURL }}" class="btn btn-primary">Home</a>
         </div>
         <div class="col-9 text-center mb-2">
-          <a href="/contact" class="btn btn-primary">Contact Us</a>
+          <a href="{{ "/get-involved/" | relURL }}" class="btn btn-primary">Get Involved</a>
         </div>
       </div>
     </div>

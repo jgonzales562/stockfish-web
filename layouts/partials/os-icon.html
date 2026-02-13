@@ -1,0 +1,32 @@
+{{- $icon := .icon | lower -}}
+{{- $class := .class | default "os-icon" -}}
+
+{{- if eq $icon "windows" -}}
+<svg class="{{ $class }}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+  <path d="M2 3.5 11 2v9H2v-7.5zm0 9.5h9v9L2 20.5V13zm11-11 9-1.5V11h-9V2zm0 11h9v9.5L13 22v-9z"/>
+</svg>
+{{- else if eq $icon "arm" -}}
+<svg class="{{ $class }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">
+  <rect x="7" y="7" width="10" height="10" rx="2"></rect>
+  <path d="M9 1v3M12 1v3M15 1v3M9 20v3M12 20v3M15 20v3M1 9h3M1 12h3M1 15h3M20 9h3M20 12h3M20 15h3"/>
+</svg>
+{{- else if eq $icon "linux" -}}
+<svg class="{{ $class }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">
+  <rect x="3" y="4" width="18" height="14" rx="2"></rect>
+  <path d="M7 21h10M12 18v3M7 9l2 2-2 2M11 13h4"/>
+</svg>
+{{- else if eq $icon "macos" -}}
+<svg class="{{ $class }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">
+  <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+  <path d="M8 20h8M12 16v4"/>
+</svg>
+{{- else if eq $icon "ios" -}}
+<svg class="{{ $class }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">
+  <rect x="7" y="2.5" width="10" height="19" rx="2"></rect>
+  <path d="M11 5h2M11.7 18.5h.6"/>
+</svg>
+{{- else -}}
+<svg class="{{ $class }}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+  <circle cx="12" cy="12" r="8"/>
+</svg>
+{{- end -}}

@@ -2,10 +2,31 @@ const body = document.querySelector('body')
 const menuTrigger = document.querySelector('#toggle-main-menu-mobile');
 const menuContainer = document.querySelector('#main-menu-mobile');
 
-menuTrigger.onclick = function() {
-    menuContainer.classList.toggle('open');
-    menuTrigger.classList.toggle('is-active')
-    body.classList.toggle('lock-scroll')
+if (menuTrigger && menuContainer && body) {
+    const setMobileMenuState = function(isOpen) {
+        menuContainer.classList.toggle('open', isOpen);
+        menuTrigger.classList.toggle('is-active', isOpen);
+        body.classList.toggle('lock-scroll', isOpen);
+        menuTrigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        menuTrigger.setAttribute('aria-label', isOpen ? 'Close mobile menu' : 'Open mobile menu');
+        menuContainer.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+    };
+
+    menuTrigger.addEventListener('click', function() {
+        setMobileMenuState(!menuContainer.classList.contains('open'));
+    });
+
+    menuContainer.querySelectorAll('a').forEach(function(link) {
+        link.addEventListener('click', function() {
+            setMobileMenuState(false);
+        });
+    });
+
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            setMobileMenuState(false);
+        }
+    });
 }
 
 function getUserOS() {
@@ -25,8 +46,11 @@ document.addEventListener("DOMContentLoaded", function() {
         const recommendedCard = document.querySelector(`#${userOS}-card .card`);
         if (recommendedCard) {
             recommendedCard.classList.replace("border-dark", "border-success");
-            recommendedCard.parentElement.classList.replace("col-md-6", "col-md-12");
-            recommendedCard.parentElement.classList.add("order-first");
+            const cardColumn = recommendedCard.parentElement;
+            if (cardColumn) {
+                cardColumn.classList.replace("col-md-6", "col-md-12");
+                cardColumn.classList.add("order-first");
+            }
             const cardHeader = recommendedCard.querySelector(".card-header");
             if (cardHeader) {
                 const badge = document.createElement("span");
@@ -36,14 +60,20 @@ document.addEventListener("DOMContentLoaded", function() {
             }
         }
         // Add event listeners for show more buttons
-        document.querySelectorAll('.show-more').forEach(button => {
+        document.querySelectorAll('.show-more').forEach((button, index) => {
+            const items = button.previousElementSibling;
+            if (!items) return;
+            const controlsId = items.id || `remaining-items-${index}`;
+            items.id = controlsId;
+            button.setAttribute('aria-controls', controlsId);
+            button.setAttribute('aria-expanded', 'false');
+
             button.addEventListener('click', function() {
-                const items = this.previousElementSibling;
                 items.classList.toggle('hidden');
-                this.textContent = items.classList.contains('hidden') ?
-                    'Show more options' : 'Show fewer options';
+                const isHidden = items.classList.contains('hidden');
+                this.textContent = isHidden ? 'Show more options' : 'Show fewer options';
+                this.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
             });
         });
     }
 });
-

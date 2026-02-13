@@ -122,6 +122,13 @@ body:after {
   border-bottom: none !important;
 }
 
+.os-icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  color: $gray-500;
+  flex-shrink: 0;
+}
+
 @each $name, $value in $grays {
   .bg-#{$name} {
     background-color: $value;
