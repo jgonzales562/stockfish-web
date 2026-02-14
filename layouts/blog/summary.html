@@ -1,5 +1,5 @@
-<div class="summary" style="word-break: break-word;">
-    <div class="post-date mb-1"><b>{{ .PublishDate.Format "2006-01-02" }}</b></div>
+<div class="summary">
+    <div class="post-date mb-1"><b><time datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ .PublishDate.Format "2006-01-02" }}</time></b></div>
     <h2>
       <a href="{{ .RelPermalink }}">{{ .Title }}</a>
     </h2>

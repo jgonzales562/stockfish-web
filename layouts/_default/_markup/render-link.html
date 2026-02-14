@@ -1,0 +1,26 @@
+{{- $href := .Destination -}}
+{{- $linkText := .Text -}}
+{{- $isProtocolRelative := strings.HasPrefix $href "//" -}}
+{{- $isExternal := or (strings.HasPrefix $href "http://") (strings.HasPrefix $href "https://") $isProtocolRelative -}}
+
+{{- if not $isExternal -}}
+  {{- if strings.HasPrefix $href "/" -}}
+    {{- $href = $href | relURL -}}
+  {{- end -}}
+{{- else -}}
+  {{- if strings.HasPrefix $href "http://stockfishchess.org" -}}
+    {{- $href = replace $href "http://stockfishchess.org" "https://stockfishchess.org" -}}
+  {{- end -}}
+  {{- if strings.HasPrefix $href "http://tests.stockfishchess.org" -}}
+    {{- $href = replace $href "http://tests.stockfishchess.org" "https://tests.stockfishchess.org" -}}
+  {{- end -}}
+  {{- if strings.HasPrefix $href "http://twitter.com" -}}
+    {{- $href = replace $href "http://twitter.com" "https://twitter.com" -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if eq $linkText .Destination -}}
+  {{- $linkText = $href -}}
+{{- end -}}
+
+<a href="{{ $href }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ $linkText | safeHTML }}</a>

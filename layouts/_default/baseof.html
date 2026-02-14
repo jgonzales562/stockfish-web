@@ -1,11 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ .Site.LanguageCode | default "en" }}">
 
 <head>
   <meta charset="utf-8">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
   <title>{{ block "title" . }}{{ .Title }} - {{ .Site.Title }}{{ end }}</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{ $siteBase := .Site.BaseURL }}
+  {{ if not $siteBase }}
+    {{ $siteBase = "https://stockfishchess.org/" }}
+  {{ end }}
+  {{ if not (strings.HasSuffix $siteBase "/") }}
+    {{ $siteBase = printf "%s/" $siteBase }}
+  {{ end }}
+  {{ $relativePermalink := .RelPermalink }}
+  {{ if strings.HasPrefix .Permalink $siteBase }}
+    {{ $relativePermalink = printf "/%s" (replace .Permalink $siteBase "") }}
+  {{ end }}
+  {{ .Scratch.Set "relativePermalink" $relativePermalink }}
   {{ $canonicalBase := .Site.Params.homepage_meta_tags.meta_og_url }}
   {{ if not $canonicalBase }}
     {{ $canonicalBase = "https://stockfishchess.org/" }}
@@ -13,10 +25,8 @@
   {{ if not (strings.HasSuffix $canonicalBase "/") }}
     {{ $canonicalBase = printf "%s/" $canonicalBase }}
   {{ end }}
-  {{ $canonicalURL := .Permalink }}
-  {{ if not (or (strings.HasPrefix $canonicalURL "http://") (strings.HasPrefix $canonicalURL "https://")) }}
-    {{ $canonicalURL = printf "%s%s" $canonicalBase (replaceRE "^/" "" .RelPermalink) }}
-  {{ end }}
+  {{ $canonicalPath := replaceRE "^/" "" $relativePermalink }}
+  {{ $canonicalURL := printf "%s%s" $canonicalBase $canonicalPath }}
   {{ block "meta_tags" . }}
   <meta name="description" content="{{ .Description | default .Site.Params.homepage_meta_tags.meta_description }}"/>
 
@@ -30,20 +40,14 @@
   {{ if not (strings.HasSuffix $absoluteBase "/") }}
     {{ $absoluteBase = printf "%s/" $absoluteBase }}
   {{ end }}
-  {{ $ogURL := .Permalink }}
-  {{ if not (or (strings.HasPrefix $ogURL "http://") (strings.HasPrefix $ogURL "https://")) }}
-    {{ $ogURL = printf "%s%s" $absoluteBase (replaceRE "^/" "" .RelPermalink) }}
-  {{ end }}
+  {{ $ogRelativePermalink := .Scratch.Get "relativePermalink" }}
+  {{ $ogURL := printf "%s%s" $absoluteBase (replaceRE "^/" "" $ogRelativePermalink) }}
   {{ if and .IsPage (eq .Section "blog") }}
     {{ $ogType = "article" }}
   {{ end }}
   {{ if .Params.image }}
     {{ $twitterCard = "summary_large_image" }}
-    {{ $baseURL := .Site.BaseURL }}
-    {{ if not (or (strings.HasPrefix $baseURL "http://") (strings.HasPrefix $baseURL "https://")) }}
-      {{ $baseURL = $absoluteBase }}
-    {{ end }}
-    {{ $ogImage = printf "%s%s" $baseURL (replaceRE "^/" "" .Params.image) }}
+    {{ $ogImage = printf "%s%s" $absoluteBase (replaceRE "^/" "" .Params.image) }}
   {{ end }}
   <meta name="twitter:image:src" content="{{ $ogImage }}" />
   <meta name="twitter:site" content="{{ .Site.Params.homepage_meta_tags.meta_twitter_site }}" />
@@ -81,14 +85,17 @@
 </head>
 
 <body class='page {{ block "body_classes" . }}{{ end }}'>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   {{ partial "main-menu-mobile.html" . }}
   <div class="wrapper grid">
     {{ partial "header.html" . }}
-    {{ block "main" . }}
-    {{ end }}
+    <main id="main-content" tabindex="-1">
+      {{ block "main" . }}
+      {{ end }}
+    </main>
   </div>
 
-  {{ partial "footer.html" . }}
+  {{ partialCached "footer.html" . }}
 
   {{ $scripts := resources.Get "js/scripts.js" }}
 
@@ -101,8 +108,8 @@
   <script src="{{ ($scripts | minify | fingerprint).RelPermalink }}"></script>
   {{ end }}
 
-  {{ partial "google-tag-manager.html" . }}
-  {{ partial "google-analytics.html" . }}
+  {{ partialCached "google-tag-manager.html" . }}
+  {{ partialCached "google-analytics.html" . }}
 </body>
 
 </html>

@@ -52,5 +52,5 @@ By many contributors both in patches:
 And in CPU time on fishtest.
 
 A special thank goes to our webmaster Daylen Yang and to
-<http://abrok.eu/stockfish/> from which we grab almost all the binaries,
+<https://abrok.eu/stockfish/> from which we grab almost all the binaries,
 including the ones used for TCEC and for this release.

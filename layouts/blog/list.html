@@ -9,20 +9,20 @@
       <div class="content">{{.Content}}</div>
       <div class="row">
         {{ range $paginator.Pages }}
-        <div class="col-12 col-md-12 mb-6">{{ .Render "summary" }}</div>
+        <div class="col-12 mb-6">{{ .Render "summary" }}</div>
         {{ end }}
       </div>
       {{ if gt $paginator.TotalPages 1 }}
       <div class="d-flex align-items-center justify-content-between mt-4">
         <div>
           {{ with $paginator.Prev }}
-          <a href="{{ .URL }}" class="button button-secondary">Newer posts</a>
+          <a href="{{ .URL }}" rel="prev" aria-label="View newer posts" class="button button-secondary">Newer posts</a>
           {{ end }}
         </div>
         <div class="text-muted">Page {{ $paginator.PageNumber }} of {{ $paginator.TotalPages }}</div>
         <div>
           {{ with $paginator.Next }}
-          <a href="{{ .URL }}" class="button button-secondary">Older posts</a>
+          <a href="{{ .URL }}" rel="next" aria-label="View older posts" class="button button-secondary">Older posts</a>
           {{ end }}
         </div>
       </div>

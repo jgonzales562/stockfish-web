@@ -7,7 +7,7 @@ aliases:
 ---
 
 Stockfish 4 has been released. You can download at
-<http://stockfishchess.org/> or browse the sources at
+<https://stockfishchess.org/> or browse the sources at
 <https://github.com/mcostalba/Stockfish>
 
 Diffs from last version is: 43 files changed, 1534 insertions(+), 1703
@@ -52,7 +52,7 @@ So here is the list of developers that contributed to this release:
 
 A special thank to Daylen Yang, our precious webmaster and builder of
 the Mac binaries, to Peter Österlund for the Android version and to
-<http://abrok.eu/stockfish/> from which I have, shameless, took the
+<https://abrok.eu/stockfish/> from which I have, shameless, took the
 Windows binaries.
 
 For the first time since Stockfish was borne, Jim Ablett didn't compile

@@ -1,15 +1,23 @@
 {{ define "title" }}{{ .Site.Title }}{{ end}}
 {{ define "body_classes" }}page-home{{ end }}
+{{ define "header_css" }}
+{{ if .Params.intro_image }}
+{{ $introImage := .Params.intro_image | relURL }}
+{{ $introImageSmall := .Params.intro_image_small | relURL }}
+<link rel="preload" as="image" href="{{ $introImage }}"{{ if .Params.intro_image_small }} imagesrcset="{{ $introImageSmall }} 128w, {{ $introImage }} 512w" imagesizes="(max-width: 767px) 128px, 420px"{{ end }}>
+{{ end }}
+{{ end }}
 
 {{ define "main" }}
 <div class="intro">
   <div class="container">
+    {{ $blogSection := site.GetPage "section" "blog" }}
     <div class="row justify-content-start">
       <div class="col-12 col-md-7 col-lg-8 col-xl-7 order-2 order-md-1">
         <h1 class="name">
           <span class="clip">{{ .Title }}</span>
         </h1>
-        <h1>{{ .Description }}</h1>
+        <p class="hero-description">{{ .Description }}</p>
         <div class="tagline">{{ .Content }}</div>
         <div class="actions mb-5">
           <a href="{{ "/download/" | relURL }}" class="button mb-1">Download</a>
@@ -21,10 +29,12 @@
           </strong>
         </p>
         <ul>
-        {{- range first 3 (( where site.RegularPages "Section" "blog" ).ByDate.Reverse) }}
+        {{- with $blogSection }}
+        {{- range first 3 (.RegularPages.ByDate.Reverse) }}
         <li class="blog-preview">
-          <span class="muted">{{ .PublishDate.Format "2006-01-02" }}</span>: <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          <span class="muted"><time datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ .PublishDate.Format "2006-01-02" }}</time></span>: <a href="{{ .RelPermalink }}">{{ .Title }}</a>
         </li>
+        {{- end}}
         {{- end}}
         </ul>
       </div>
@@ -34,7 +44,7 @@
           <div class="image-bg"></div>
           {{ $introImage := .Params.intro_image | relURL }}
           {{ $introImageSmall := .Params.intro_image_small | relURL }}
-          <img alt="{{ .Title }}" class="intro-image{{ if .Params.intro_image_absolute }} intro-image-absolute{{ end }}{{ if .Params.intro_image_hide_on_mobile }} intro-image-hide-mobile{{ end }}" src="{{ $introImage }}"{{ if .Params.intro_image_small }} srcset="{{ $introImageSmall }} 128w, {{ $introImage }} 512w" sizes="(max-width: 767px) 128px, 420px"{{ end }} width="512" height="512" decoding="async" />
+          <img alt="{{ .Title }}" class="intro-image{{ if .Params.intro_image_absolute }} intro-image-absolute{{ end }}{{ if .Params.intro_image_hide_on_mobile }} intro-image-hide-mobile{{ end }}" src="{{ $introImage }}"{{ if .Params.intro_image_small }} srcset="{{ $introImageSmall }} 128w, {{ $introImage }} 512w" sizes="(max-width: 767px) 128px, 420px"{{ end }} width="512" height="512" loading="eager" fetchpriority="high" decoding="async" />
         </div>
       </div>
       {{ end }}

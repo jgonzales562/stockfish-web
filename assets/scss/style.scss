@@ -106,7 +106,7 @@ body:after {
 
 .grid {
   position: relative;
-  background-image: url('/images/grid.svg');
+  background-image: url('{{ "images/grid.svg" | relURL }}');
   background-size: 500px 500px;
 }
 .grid::before {
@@ -122,11 +122,33 @@ body:after {
   border-bottom: none !important;
 }
 
+.summary {
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
 .os-icon {
   width: 1.1rem;
   height: 1.1rem;
   color: $gray-500;
   flex-shrink: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 2000;
+  background: $primary;
+  color: $white;
+  padding: 8px 12px;
+  border-radius: 0 0 4px 4px;
+  &:focus {
+    left: 10px;
+    top: 10px;
+    outline: 2px solid $white;
+    text-decoration: none;
+  }
 }
 
 @each $name, $value in $grays {
@@ -142,4 +164,15 @@ body:after {
   
 @supports (font-variation-settings: normal) {
   :root { font-family: InterVariable, sans-serif; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

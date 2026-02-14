@@ -1,0 +1,14 @@
+http://stockfishchess.com/* https://stockfishchess.org/:splat 301!
+http://www.stockfishchess.com/* https://stockfishchess.org/:splat 301!
+http://stockfish.io/* https://stockfishchess.org/:splat 301!
+http://www.stockfish.io/* https://stockfishchess.org/:splat 301!
+http://stockfishchess.org/* https://stockfishchess.org/:splat 301!
+http://www.stockfishchess.org/* https://stockfishchess.org/:splat 301!
+https://stockfishchess.com/* https://stockfishchess.org/:splat 301!
+https://www.stockfishchess.com/* https://stockfishchess.org/:splat 301!
+https://stockfish.io/* https://stockfishchess.org/:splat 301!
+https://www.stockfish.io/* https://stockfishchess.org/:splat 301!
+https://www.stockfishchess.org/* https://stockfishchess.org/:splat 301!
+
+/mac-help https://github.com/daylen/stockfish-mac/wiki/User-Guide 301
+/mac/user-guide https://github.com/daylen/stockfish-mac/wiki/User-Guide 301

@@ -7,7 +7,8 @@
   @include media-breakpoint-up(md) {
     text-align: initial;
   }
-  h1 {
+  h1,
+  .hero-description {
     font-size: 32px;
     font-weight: 700;
     line-height: 1.2;
@@ -17,6 +18,9 @@
     @include media-breakpoint-up(lg) {
       font-size: 56px;
     }
+  }
+  .hero-description {
+    margin-bottom: 20px;
   }
   h2 {
     font-size: 1.2rem;

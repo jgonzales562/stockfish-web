@@ -14,7 +14,7 @@ Help Stockfish improve by installing the Fishtest worker; your computer will run
   - The worker GUI is unsigned; if you see "Windows protected your PC", click More info → Run anyway.
 - Linux & Cloud: [Server and Worker Docker Image](https://github.com/official-stockfish/docker-fishtest)
 - [Further options and detailed Worker Documentation](https://github.com/official-stockfish/fishtest/wiki/Running-the-worker)
-- [Dashboard](http://tests.stockfishchess.org/tests)
+- [Dashboard](https://tests.stockfishchess.org/tests)
 
 ## Write Code
 

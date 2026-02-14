@@ -4,9 +4,12 @@ Redirect 301 /mac/user-guide https://github.com/daylen/stockfish-mac/wiki/User-G
 AddType text/html .shtml
 AddHandler server-parsed .html
 AddHandler server-parsed .shtml
-Options Indexes FollowSymLinks Includes
+Options -Indexes +FollowSymLinks +Includes
 
 RewriteEngine on
+RewriteCond %{http_host} ^stockfishchess.org [NC]
+RewriteCond %{https} off
+RewriteRule ^(.*)$ https://stockfishchess.org/$1 [R=301,NC,L]
 RewriteCond %{http_host} ^stockfishchess.com [NC]
 RewriteRule ^(.*)$ https://stockfishchess.org/$1 [R=301,NC,L]
 RewriteCond %{http_host} ^www.stockfishchess.com [NC]
