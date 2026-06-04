@@ -1,25 +1,8 @@
 <nav id="main-menu" class="main-menu" aria-label="Main navigation">
   <ul>
     {{ $currentPage := . }}
-    {{ $currentPath := strings.TrimSuffix "/" $currentPage.RelPermalink }}
     {{ range .Site.Menus.main }}
-    {{ $isExternal := or (strings.HasPrefix .URL "http://") (strings.HasPrefix .URL "https://") }}
-    {{ $isCurrent := false }}
-    {{ if not $isExternal }}
-      {{ $menuPath := strings.TrimSuffix "/" .URL }}
-      {{ if or (eq $currentPath $menuPath) (and (ne $menuPath "") (strings.HasPrefix $currentPath (printf "%s/" $menuPath))) }}
-        {{ $isCurrent = true }}
-      {{ end }}
-    {{ end }}
-    <li class="menu-item-{{ .Name | urlize }}{{ if $isCurrent }} active{{ end }}">
-      <a href="{{ .URL }}"{{ if $isExternal }} target="_blank" rel="noopener noreferrer"{{ end }}{{ if $isCurrent }} aria-current="page"{{ end }}>
-        {{ .Pre }}
-        <span>{{ .Name }}</span>
-        {{ if $isExternal }}
-          {{ partial "arrow-up-right.html" . }}
-        {{ end }}
-      </a>
-    </li>
+      {{ partial "menu-item.html" (dict "page" $currentPage "item" . "showPre" true) }}
     {{end}}
   </ul>
 </nav>

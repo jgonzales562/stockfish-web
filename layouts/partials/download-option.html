@@ -1,0 +1,11 @@
+{{- $baseUrl := .baseUrl -}}
+{{- $option := .option -}}
+{{- $title := .title -}}
+
+<div class="download-item py-1 border-bottom d-flex justify-content-between align-items-center">
+    <div class="mr-1">
+        <strong>{{ $option.arch }}</strong>
+        {{ with $option.description }}<div class="text-muted">{{ . }}</div>{{ end }}
+    </div>
+    <a href="{{ $baseUrl }}{{ $option.file }}" class="rounded button button-download" aria-label="Download Stockfish for {{ $title }} {{ $option.arch }}">Download</a>
+</div>

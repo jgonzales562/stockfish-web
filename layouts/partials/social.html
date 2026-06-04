@@ -1,12 +1,12 @@
 {{ if .Site.Data.social }}
 <div class="social">
     {{ range .Site.Data.social }}
-        {{ $isExternal := or (strings.HasPrefix .link "http://") (strings.HasPrefix .link "https://") }}
+        {{ $isExternal := or (strings.Contains .link "://") (strings.HasPrefix .link "//") (strings.HasPrefix .link "mailto:") (strings.HasPrefix .link "tel:") }}
         {{ $href := .link }}
         {{ if not $isExternal }}
           {{ $href = .link | relURL }}
         {{ end }}
-        <a href="{{ $href }}" aria-label="{{ .name }}"{{ if $isExternal }} target="_blank" rel="noopener noreferrer"{{ end }}><img src="{{ .image | relURL }}" title="{{ .name }}" alt="{{ .name }}" width="20" height="20" loading="lazy" decoding="async" /></a>
+        <a href="{{ $href }}" aria-label="{{ .name }}"{{ if $isExternal }} target="_blank" rel="noopener noreferrer"{{ end }}><img src="{{ .image | relURL }}" alt="" width="20" height="20" loading="lazy" decoding="async" aria-hidden="true" /></a>
     {{ end }}
 </div>
 {{ end }}

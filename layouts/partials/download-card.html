@@ -5,6 +5,8 @@
 {{- $subtitle := .subtitle -}}
 {{- $footer := .footer -}}
 {{- $extraContent := .extraContent -}}
+{{- $baseUrl := "https://github.com/official-stockfish/Stockfish/releases/latest/download/stockfish-" -}}
+{{- $remainingId := printf "%s-remaining-downloads" $id -}}
 
 <div id="{{ $id }}-card" class="col-md-6 mb-2 px-1">
     <div class="card h-100 overflow-hidden rounded-lg border-dark">
@@ -14,29 +16,16 @@
         </div>
         {{ if $osData }}
         <div class="card-body py-0">
-            {{ $baseUrl := "https://github.com/official-stockfish/Stockfish/releases/latest/download/stockfish-" }}
             {{ range $index, $option := $osData.default }}
-                <div class="download-item py-1 border-bottom d-flex justify-content-between align-items-center">
-                    <div class="mr-1">
-                        <strong>{{ $option.arch }}</strong>
-                        {{ with $option.description }}<div class="text-muted">{{ . }}</div>{{ end }}
-                    </div>
-                    <a href="{{ $baseUrl }}{{ $option.file }}" class="rounded button button-download">Download</a>
-                </div>
+                {{ partial "download-option.html" (dict "baseUrl" $baseUrl "option" $option "title" $title) }}
             {{ end }}
             {{ if $osData.remaining }}
-                <div class="remaining-items hidden">
+                <div id="{{ $remainingId }}" class="remaining-items" hidden>
                     {{ range $index, $option := $osData.remaining }}
-                        <div class="download-item py-1 border-bottom d-flex justify-content-between align-items-center">
-                            <div class="mr-1">
-                                <strong>{{ $option.arch }}</strong>
-                                {{ with $option.description }}<div class="text-muted">{{ . }}</div>{{ end }}
-                            </div>
-                            <a href="{{ $baseUrl }}{{ $option.file }}" class="rounded button button-download">Download</a>
-                        </div>
+                        {{ partial "download-option.html" (dict "baseUrl" $baseUrl "option" $option "title" $title) }}
                     {{ end }}
                 </div>
-                <button type="button" class="show-more btn btn-link w-100 py-1 text-center">Show more options</button>
+                <button type="button" class="show-more btn btn-link w-100 py-1 text-center" aria-controls="{{ $remainingId }}" aria-expanded="false">Show more options</button>
             {{ end }}
         </div>
         {{ end }}

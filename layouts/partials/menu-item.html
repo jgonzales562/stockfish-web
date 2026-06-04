@@ -1,0 +1,26 @@
+{{- $currentPage := .page -}}
+{{- $item := .item -}}
+{{- $showPre := .showPre | default false -}}
+{{- $isExternal := or (strings.Contains $item.URL "://") (strings.HasPrefix $item.URL "//") (strings.HasPrefix $item.URL "mailto:") (strings.HasPrefix $item.URL "tel:") -}}
+{{- $href := $item.URL -}}
+{{- if not $isExternal -}}
+  {{- $href = $item.URL | relURL -}}
+{{- end -}}
+{{- $isCurrent := false -}}
+{{- if not $isExternal -}}
+  {{- $currentPath := strings.TrimSuffix "/" $currentPage.RelPermalink -}}
+  {{- $menuPath := strings.TrimSuffix "/" $href -}}
+  {{- if or (eq $currentPath $menuPath) (and (ne $menuPath "") (strings.HasPrefix $currentPath (printf "%s/" $menuPath))) -}}
+    {{- $isCurrent = true -}}
+  {{- end -}}
+{{- end -}}
+
+<li class="menu-item-{{ $item.Name | urlize }}{{ if $isCurrent }} active{{ end }}">
+  <a href="{{ $href }}"{{ if $isExternal }} target="_blank" rel="noopener noreferrer"{{ end }}{{ if $isCurrent }} aria-current="page"{{ end }}>
+    {{ if $showPre }}{{ $item.Pre }}{{ end }}
+    <span>{{ $item.Name }}</span>
+    {{ if $isExternal }}
+      {{ partial "arrow-up-right.html" $item }}
+    {{ end }}
+  </a>
+</li>

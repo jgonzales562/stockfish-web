@@ -103,9 +103,9 @@
   {{ end }}
 
   {{ if .Site.IsServer }}
-  <script src="{{ $scripts.RelPermalink }}"></script>
+  <script src="{{ $scripts.RelPermalink }}" defer></script>
   {{ else }}
-  <script src="{{ ($scripts | minify | fingerprint).RelPermalink }}"></script>
+  <script src="{{ ($scripts | minify | fingerprint).RelPermalink }}" defer></script>
   {{ end }}
 
   {{ partialCached "google-tag-manager.html" . }}
